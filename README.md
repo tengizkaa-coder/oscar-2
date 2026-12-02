@@ -47,7 +47,30 @@
 ## Проверка
 
 ```bash
+bash check.sh
+```
+
+Скрипт проверяет: A-записи апекса, CNAME для `www`, HTTPS-ответ апекса и `www`,
+наличие мета-редиректа и видимой ссылки в опубликованном HTML, доступность
+целевого сайта. Итог печатается как `OK / FAIL / WAIT`.
+
+Ручная проверка:
+
+```bash
 curl -sI https://produkti-alko.website/ | head -5
 curl -sI https://www.produkti-alko.website/ | head -5
 curl -s https://produkti-alko.website/ | grep -o 'alcohub-msk.com' | head -1
 ```
+
+## Статус (обновлено 2026-12-02)
+
+| Пункт | Состояние |
+|-------|-----------|
+| Файлы сайта (`index.html`, `CNAME`, `.nojekyll`) в ветке `main` | ✅ готово |
+| DNS в Timeweb: 4×A апекса = `185.199.108–111.153` | ✅ проверено через резолвер 8.8.8.8 |
+| DNS в Timeweb: CNAME `www` → `tengizkaa-coder.github.io` | ✅ проверено |
+| NS домена | ✅ остались на Timeweb, не менялись |
+| Включение GitHub Pages (Settings → Pages → `main` / `/ (root)`) | ⏳ нужно включить вручную: API вернул `403 Resource not accessible by integration` |
+| Выпуск сертификата Let's Encrypt для `produkti-alko.website` / `www` | ⏳ начнётся после включения Pages |
+| Enforce HTTPS | ⏳ включить после выпуска сертификата |
+| Проверка HTTPS и перехода вживую | ⏳ из песочницы недоступна (egress ограничен allowlist-хостами) — запустите `bash check.sh` локально |
