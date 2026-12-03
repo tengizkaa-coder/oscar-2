@@ -83,7 +83,8 @@ elif [ "$CODE" = "200" ]; then
   else
     no "в HTML нет ожидаемого мета-редиректа"
   fi
-  grep -q 'Перейти на сайт' /tmp/apex.body && ok "видимая ссылка «Перейти на сайт» на месте" || no "нет видимой ссылки"
+  grep -q 'Перейти на сайт' /tmp/apex.body && ok "запасная ссылка «Перейти на сайт» есть в разметке (скрыта до 2 с)" || no "нет запасной ссылки"
+  grep -q 'location.replace("https://alcohub-msk.com/")' /tmp/apex.body && ok "JS-переход location.replace() в <head> на месте" || no "нет JS-перехода в <head>"
 else
   no "HTTP $CODE"
 fi

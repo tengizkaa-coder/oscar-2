@@ -4,42 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Автоматический переход: HTML-мета-обновление. Это НЕ серверный 301-редирект. -->
+<!-- Бесшовный переход на alcohub-msk.com.
+     Это КЛИЕНТСКИЙ редирект (HTML meta refresh + JavaScript), а НЕ серверный 301:
+     GitHub Pages отдаёт только статические файлы. -->
+<script>
+  // Срабатывает первым, ещё до отрисовки body — поэтому страница выглядит пустой.
+  // location.replace не оставляет записи в истории: кнопка «Назад» не вернёт сюда.
+  try { window.location.replace("https://alcohub-msk.com/"); } catch (e) {}
+</script>
 <meta http-equiv="refresh" content="0; url=https://alcohub-msk.com/">
+
 <link rel="canonical" href="https://alcohub-msk.com/">
 <meta name="robots" content="noindex, follow">
 
 <title>Переход на alcohub-msk.com</title>
-<meta name="description" content="Страница автоматического перехода на https://alcohub-msk.com/">
+<meta name="description" content="Автоматический переход на https://alcohub-msk.com/">
 
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
+  /* Пустая страница: никакого заголовка, карточки или текста. */
+  html, body { margin: 0; padding: 0; height: 100%; background: #fff; }
+
+  /* Запасная ссылка. По умолчанию невидима и некликабельна.
+     Проявляется через 2 с ТОЛЬКО если автоматический переход не сработал
+     (анимация на CSS — работает даже при отключённом JavaScript). */
+  .fallback {
+    position: fixed;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: #0f1115;
-    color: #e8eaed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    opacity: 0;
+    visibility: hidden;
+    animation: fallback-reveal .25s ease-out 2s forwards;
   }
-  .card {
-    max-width: 460px;
-    width: 100%;
-    text-align: center;
-    background: #171a21;
-    border: 1px solid #262b36;
-    border-radius: 16px;
-    padding: 32px 24px;
+  @keyframes fallback-reveal {
+    from { opacity: 0; visibility: hidden; }
+    to   { opacity: 1; visibility: visible; }
   }
-  h1 { font-size: 20px; line-height: 1.4; margin: 0 0 12px; font-weight: 600; }
-  p  { font-size: 15px; line-height: 1.6; margin: 0 0 24px; color: #a8b0bd; }
-  .link {
+  .fallback a {
     display: inline-block;
-    padding: 13px 26px;
+    padding: 12px 24px;
     border-radius: 10px;
     background: #2f6feb;
     color: #fff;
@@ -47,40 +53,12 @@
     font-size: 16px;
     font-weight: 600;
   }
-  .link:hover, .link:focus { background: #3d7ef7; }
-  .link:active { background: #2759c0; }
-  .note { margin-top: 20px; font-size: 13px; color: #7d8697; }
-  .note a { color: #9db9f5; }
+  .fallback a:hover, .fallback a:focus { background: #3d7ef7; }
 </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Переходим на alcohub-msk.com…</h1>
-    <p>Если автоматический переход не сработал, нажмите кнопку ниже.</p>
-
-    <!-- Обычная ссылка — запасной вариант, работает без JavaScript -->
-    <a class="link" href="https://alcohub-msk.com/" rel="noopener">Перейти на сайт</a>
-
-    <p class="note" id="note">Автоматический переход должен сработать сразу.</p>
-  </main>
-
-<script>
-  // Резервный переход на JavaScript (мета-тег уже сработал раньше).
-  // Это клиентский редирект, а не серверный 301.
-  (function () {
-    var target = "https://alcohub-msk.com/";
-    try {
-      if (window.location.href.indexOf(target) !== 0) {
-        window.location.assign(target);
-      }
-    } catch (e) {
-      // Если JS-переход невозможен — остаётся ссылка «Перейти на сайт».
-    }
-    var note = document.getElementById("note");
-    if (note) {
-      note.innerHTML = 'Не открывается? <a href="' + target + '" rel="noopener">alcohub-msk.com</a>';
-    }
-  })();
-</script>
+  <div class="fallback">
+    <a href="https://alcohub-msk.com/" rel="noopener">Перейти на сайт</a>
+  </div>
 </body>
 </html>
